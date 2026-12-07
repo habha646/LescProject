@@ -4,12 +4,6 @@ from flask import Blueprint, render_template
 bp = Blueprint("construction", __name__)
 
 
-@bp.route("/reseau/")
-def network():
-    return render_template("construction.html", zone="Réseau",
-                           description="Surveillance des appareils connectés à ton réseau.")
-
-
 @bp.route("/alertes/")
 def alerts():
     return render_template("construction.html", zone="Alertes",

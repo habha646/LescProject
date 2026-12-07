@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Réseau · Sentinelle{% endblock %}
+{% block content %}
+  <p class="kicker">Zone réseau</p>
+  <h1>Appareils sur ton réseau</h1>
+  <p class="lede">Liste des appareils que ce PC a vus récemment (lecture passive, rien n'est envoyé
+    sur le réseau). Elle n'est pas forcément complète : Windows n'y garde que les appareils
+    avec lesquels il a parlé.</p>
+
+  <section class="card">
+    <header class="card-head"><h2>Appareils détectés</h2></header>
+    {% if appareils %}
+      <ul class="analysis-list">
+        {% for a in appareils %}
+          <li class="verdict verdict-{{ 'safe' if a.statut == 'connu' else 'suspect' }}">
+            <strong>{{ a.ip }}</strong> · {{ 'Connu' if a.statut == 'connu' else 'Nouveau, à vérifier' }}
+            <span class="meta">MAC {{ a.mac }} · {{ a.type }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Aucun appareil détecté pour l'instant.</p>
+    {% endif %}
+  </section>
+{% endblock %}

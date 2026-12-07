@@ -10,9 +10,10 @@ def create_app(config_class=Config):
 
     db_module.init_app(app)
 
-    from .routes import api, construction, dashboard, mail_routes
+    from .routes import api, construction, dashboard, mail_routes, reseau_routes
     app.register_blueprint(dashboard.bp)
     app.register_blueprint(mail_routes.bp)
+    app.register_blueprint(reseau_routes.bp)
     app.register_blueprint(api.bp)
     app.register_blueprint(construction.bp)
 

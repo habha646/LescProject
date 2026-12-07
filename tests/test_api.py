@@ -17,7 +17,7 @@ def test_console_page_loads(client):
 
 
 def test_pages_under_construction_load(client):
-    for url in ("/reseau/", "/alertes/", "/ia/"):
+    for url in ("/alertes/", "/ia/"):
         resp = client.get(url)
         assert resp.status_code == 200
         assert "En cours de construction".encode() in resp.data
